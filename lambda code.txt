@@ -1,0 +1,25 @@
+import json
+import random
+from datetime import datetime
+
+QUOTES = [
+    "The cloud is just someone else's computer, that you rent wisely.",
+    "Serverless means less to manage, more to build.",
+    "Scale like a pro, pay like a student.",
+    "Every expert was once a beginner who kept building."
+]
+
+def lambda_handler(event, context):
+    name = event.get('name', 'Cloud Builder')
+    quote = random.choice(QUOTES)
+    now = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+
+    message = f"Hello {name}! Quote of the moment: {quote}"
+
+    return {
+        'statusCode': 200,
+        'body': json.dumps({
+            'greeting': message,
+            'server_time': now
+        })
+    }
